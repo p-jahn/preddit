@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><style>
+html,body{margin:0;height:100%;background:#000}
+.reddit-video-player-root,video{width:100%;height:100%}
+button{position:absolute;bottom:12px;left:16px;padding:10px 22px}
+</style></head><body>
+<div class="reddit-video-player-root">
+  <video autoplay muted preload="auto" src="https://v.redd.it/test/movie.webm"></video>
+  <button data-action="pause">Pause</button>
+</div>
+<script>
+// Simulated public contract of Reddit's standalone player:
+// mediaembed starts with autoplay=true, and its public pause() updates a
+// separate playback model plus action-based controls. Native pause events
+// do not update either. See the fixture README for the live validation.
+const root = document.querySelector('.reddit-video-player-root');
+const video = root.querySelector('video');
+const button = root.querySelector('button');
+let paused = false;
+const notify = (action) => {
+  button.dataset.action = action === 'play' ? 'pause' : 'play';
+  button.textContent = action === 'play' ? 'Pause' : 'Play';
+};
+const player = {
+  video: [video],
+  get paused() { return paused; },
+  play() { paused = false; video.play().catch(() => {}); notify('play'); },
+  pause() { paused = true; video.pause(); notify('pause'); },
+};
+window.jQuery = (node) => ({ data: (key) => node === root && key === 'video-player-object' ? player : undefined });
+button.onclick = (event) => { player[button.dataset.action](); event.stopPropagation(); };
+root.onclick = () => player.paused ? player.play() : player.pause();
+video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+</script>
+</body></html>

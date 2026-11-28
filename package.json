@@ -1,0 +1,13 @@
+{
+  "name": "old-reddit-modern-feed",
+  "version": "1.0.0",
+  "private": true,
+  "license": "0BSD",
+  "description": "Development tests for the dependency-free Chrome extension.",
+  "scripts": {
+    "test": "node --test tests/feed.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Old Reddit listing fixture</title>
+  <!-- Representative old Reddit structure, based on reddit-archive/reddit's
+       link.html and printable.html. This is test data, not a captured live feed. -->
+  <style>
+    body { background: white; color: #222; font: 10px verdana, sans-serif; margin: 0; }
+    a { color: blue; text-decoration: none; }
+    #header { background: #cee3f8; border-bottom: 1px solid #5f99cf; }
+    .tabmenu { display: inline; list-style: none; white-space: nowrap; }
+    .tabmenu li { display: inline; font-weight: bold; margin: 0 3px; }
+    .tabmenu li a { padding: 2px 6px 0; background: #eff7ff; }
+    .tabmenu li.selected a { color: orangered; background: white; border: 1px solid #5f99cf; }
+    .side { float: right; width: 300px; background: white; }
+    .content { margin: 7px 310px 0 5px; }
+    .thing { margin-bottom: 8px; }
+    .rank { float: left; width: 30px; }
+    .midcol { float: left; width: 40px; text-align: center; }
+    .thing .score.likes, .thing .score.dislikes { display: none; }
+    .thing.likes .score.unvoted { display: none; }
+    .thing.likes .score.likes { display: block; }
+    .thumbnail { float: left; margin-right: 5px; }
+    .thumbnail img { width: 70px; }
+    .entry { overflow: hidden; margin-left: 3px; }
+    p.title { font-size: 16px; margin: 0; }
+    .tagline { color: #888; font-size: x-small; margin: 0; }
+    .flat-list { list-style: none; padding: 0; }
+    .flat-list li { display: inline; padding-right: 4px; }
+    .buttons { font-size: x-small; margin: 0; }
+    .buttons a { color: #888; font-weight: bold; }
+    .clearleft { clear: left; }
+    /* Representative fixed-height community flair, matching the reported clip. */
+    .linkflairlabel { display: inline-block; height: 16px; line-height: 16px; overflow: hidden; white-space: nowrap; background: #ffd600; color: #000; }
+    .usertext { font-size: small; }
+    .md { font-size: 1.076923em; line-height: 1.5; }
+    .md p { margin: 0 0 1em; }
+    .gallery-tiles { display: flex; gap: 8px; }
+    .gallery-preview img.preview { display: block; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="header">
+    <div id="sr-header-area">my subreddits • home • popular • all</div>
+    <div id="header-bottom-left">
+      <a id="header-img" href="/">reddit</a>
+      <ul class="tabmenu">
+        <li class="selected"><a href="/best/">best</a></li>
+        <li><a href="/hot/">hot</a></li>
+        <li><a href="/new/">new</a></li>
+        <li><a href="/rising/">rising</a></li>
+        <li><a href="/controversial/">controversial</a></li>
+        <li><a href="/top/?t=week">top</a></li>
+      </ul>
+    </div>
+    <div id="header-bottom-right"><a href="/login/">log in</a> • <a href="/prefs/">preferences</a></div>
+  </div>
+  <div class="side"><form><input aria-label="Search Reddit" placeholder="search"></form><p>Community rules and subscriptions</p></div>
+  <div class="content" role="main">
+    <div id="siteTable" class="sitetable linklisting">
+      <div class="thing link unvoted" data-fullname="t3_cat" data-url="https://i.redd.it/cat.jpg" data-permalink="/r/cats/comments/cat/working_hard/">
+        <span class="rank">1</span>
+        <div class="midcol unvoted"><div class="arrow up" role="button" aria-label="upvote"></div><div class="score dislikes">1.2k</div><div class="score unvoted">1.2k</div><div class="score likes">1.2k</div><div class="arrow down" role="button" aria-label="downvote"></div></div>
+        <a class="thumbnail" href="https://i.redd.it/cat.jpg"><img src="https://i.redd.it/cat.jpg" alt=""></a>
+        <div class="entry unvoted">
+          <p class="title"><a class="title may-blank" href="https://i.redd.it/cat.jpg">He has a very important meeting. Please do not disturb.</a> <span class="domain">(i.redd.it)</span></p>
+          <div class="expando-button collapsed image"></div>
+          <p class="tagline">submitted <time>2 hours ago</time> by <a href="/user/test/">sleepy_colleague</a> to <a class="subreddit" href="/r/cats/">r/cats</a></p>
+          <ul class="flat-list buttons"><li><a class="comments" href="/r/cats/comments/cat/working_hard/">128 comments</a></li><li><a class="save-button" href="#">save</a></li><li><a href="#">hide</a></li><li><a href="#">report</a></li></ul>
+          <div class="reportform" style="display:none"></div>
+          <div class="expando" style="display:none"></div>
+        </div>
+      </div><div class="clearleft"></div>
+      <div class="thing link unvoted" data-fullname="t3_gallery" data-url="https://www.reddit.com/gallery/gallery" data-permalink="/r/aww/comments/gallery/weekend/">
+        <span class="rank">2</span>
+        <div class="midcol unvoted"><div class="arrow up" role="button"></div><div class="score unvoted">847</div><div class="arrow down" role="button"></div></div>
+        <div class="entry unvoted">
+          <p class="title"><a class="title" href="https://www.reddit.com/gallery/gallery">My weekend plans, in two pictures</a></p>
+          <div class="expando-button collapsed video" data-gallery="true"></div>
+          <p class="tagline">submitted <time>4 hours ago</time> by <a href="/user/test/">weekend_mode</a> to <a class="subreddit" href="/r/aww/">r/aww</a></p>
+          <ul class="flat-list buttons"><li><a class="comments" href="/r/aww/comments/gallery/weekend/">36 comments</a></li><li><a href="#">save</a></li></ul>
+          <div class="expando" style="display:none"></div>
+        </div>
+      </div><div class="clearleft"></div>
+      <div class="thing link self unvoted" data-fullname="t3_text" data-url="/r/AskReddit/comments/text/question/" data-permalink="/r/AskReddit/comments/text/question/">
+        <div class="midcol"><div class="arrow up"></div><div class="score unvoted">312</div><div class="arrow down"></div></div>
+        <div class="entry">
+          <p class="title"><a class="title" href="/r/AskReddit/comments/text/question/">What tiny thing always makes your day better?</a></p>
+          <div class="expando-button collapsed selftext"></div>
+          <p class="tagline">submitted <time>5 hours ago</time> to <a class="subreddit" href="/r/AskReddit/">r/AskReddit</a></p>
+          <ul class="flat-list buttons"><li><a class="comments" href="/r/AskReddit/comments/text/question/">85 comments</a></li></ul>
+          <div class="expando" style="display:none"><form class="usertext"><div class="usertext-body"><div class="md">An expanded text post, without an extra click.</div></div></form></div>
+        </div>
+      </div>
+      <div class="thing link unvoted" data-fullname="t3_video" data-url="https://v.redd.it/example" data-permalink="/r/funny/comments/video/fun/">
+        <div class="midcol"><div class="arrow up"></div><div class="score unvoted">209</div><div class="arrow down"></div></div>
+        <div class="entry">
+          <p class="title"><a class="title" href="https://v.redd.it/example">Wait for it…</a> <span class="linkflairlabel">Tatsächlich Eigenkreation (Irgendwie)</span></p>
+          <div class="expando-button collapsed video"></div>
+          <p class="tagline">submitted <time>6 hours ago</time> to <a class="subreddit" href="/r/funny/">r/funny</a></p>
+          <ul class="flat-list buttons"><li><a class="comments" href="/r/funny/comments/video/fun/">17 comments</a></li></ul>
+          <div class="expando" style="display:none">Native Reddit video player</div>
+        </div>
+      </div>
+      <div class="thing link unvoted over18 spoiler" data-fullname="t3_hidden" data-url="https://i.redd.it/hidden.jpg" data-permalink="/r/pics/comments/hidden/spoiler/">
+        <div class="midcol"><div class="score unvoted">123</div></div>
+        <div class="entry">
+          <p class="title"><a class="title" href="https://i.redd.it/hidden.jpg">A surprise worth keeping under wraps</a></p>
+          <p class="tagline">submitted <time>7 hours ago</time> to <a class="subreddit" href="/r/pics/">r/pics</a></p>
+          <ul class="flat-list buttons"><li><a class="comments" href="/r/pics/comments/hidden/spoiler/">7 comments</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons"><span class="nextprev">view more: <a rel="next" href="/?count=25&amp;after=t3_hidden">next ›</a></span></div>
+  </div>
+  <script>
+    // Current listings also nest the title, tagline and actions in .top-matter.
+    for (const entry of document.querySelectorAll('.thing > .entry')) {
+      const top = document.createElement('div');
+      top.className = 'top-matter';
+      for (const child of [...entry.children]) {
+        if (!child.matches('.expando, .reportform')) top.append(child);
+      }
+      entry.prepend(top);
+    }
+    // Simulate Reddit-owned delegated handlers. The extension must retain these nodes.
+    document.addEventListener('click', (event) => {
+      const arrow = event.target.closest('.arrow');
+      if (arrow) arrow.closest('.thing').classList.toggle('likes');
+      const expand = event.target.closest('.expando-button');
+      if (expand) {
+        expand.classList.toggle('expanded');
+        expand.classList.toggle('collapsed');
+        const content = expand.closest('.entry').querySelector('.expando');
+        content.style.display = expand.classList.contains('expanded') ? 'block' : 'none';
+        const gallery = Boolean(expand.dataset.gallery);
+        if (gallery && !content.children.length && !expand.dataset.nativeEmpty) setTimeout(() => {
+          content.innerHTML = '<div class="gallery-tiles"><a class="gallery-navigation" data-action="preview" data-index="0" href="#"><img width="100" src="https://i.redd.it/gallery-b.jpg" alt="First thumbnail"></a><a class="gallery-navigation" data-action="preview" data-index="1" href="#"><img width="100" src="https://i.redd.it/gallery-a.jpg" alt="Second thumbnail"></a></div><div class="gallery-preview" style="display:none"><a href="https://i.redd.it/gallery-b.jpg"><img class="preview" src="https://i.redd.it/gallery-b.jpg" alt="First full image"></a><div class="md">First image caption</div></div><div class="gallery-preview" style="display:none"><a href="https://i.redd.it/gallery-a.jpg"><img class="preview" src="https://i.redd.it/gallery-a.jpg" alt="Second full image"></a><div class="md">Second image caption</div></div><div class="usertext-body"><div class="md"><p>This sample gallery contains two images and accompanying text.</p><p>This second paragraph should remain visible below the gallery.</p></div></div>';
+        }, 300);
+        if (!gallery && expand.classList.contains('video') && !content.querySelector('iframe')) {
+          const frame = document.createElement('iframe');
+          frame.src = 'https://www.redditmedia.com/mediaembed/video';
+          frame.title = 'Reddit video player';
+          frame.allow = 'fullscreen';
+          content.replaceChildren(frame);
+        }
+      }
+      // Gallery rendering must not depend on a simulated thumbnail click being
+      // accepted by Reddit's page-world handlers.
+      if (event.target.matches('.save-button')) {
+        event.preventDefault();
+        event.target.textContent = event.target.textContent === 'save' ? 'unsave' : 'save';
+      }
+    });
+  </script>
+</body>
+</html>

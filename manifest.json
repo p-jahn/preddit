@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Old Reddit, Modern Feed",
+  "version": "1.0.0",
+  "description": "Old Reddit's feed and sorting, with centered image cards, a lightbox, larger text, and system/light/dark themes.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://old.reddit.com/*", "https://www.redditmedia.com/*", "https://www.reddit.com/mediaembed/*", "https://v.redd.it/*"],
+      "js": ["player.js"],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://old.reddit.com/*"],
+      "css": ["feed.css"],
+      "js": ["feed.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
